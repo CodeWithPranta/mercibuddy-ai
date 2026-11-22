@@ -25,9 +25,8 @@
         ->filter()
         ->implode(', ');
     $satisfaction = (int) $artisan->satisfactionPercentage();
-    $ratingLabel = $satisfaction >= 80 ? 'Excellent' : ($satisfaction >= 60 ? 'Good' : ($satisfaction >= 40 ? 'Average' : 'Unrated'));
-    $ratingOptions = ['Excellent', 'Good', 'Average', 'Unrated'];
-    $reviewCount = $artisan->likeCount() + $artisan->dislikeCount();
+    $ratingLabel = $satisfaction >= 80 ? 'Excellent' : ($satisfaction >= 60 ? 'Good' : ($satisfaction >= 40 ? 'Average' : 'Needs Improvement'));
+    $ratingOptions = ['Excellent', 'Good', 'Average', 'Needs Improvement'];
     $videoCvUrl = filled($artisan->video_cv)
         ? (str_starts_with((string) $artisan->video_cv, 'http')
             ? $artisan->video_cv
@@ -37,14 +36,14 @@
         : null;
 @endphp
 
-<div class="app-page">
+<div class="app-page artisan-detail-page">
     <div class="app-page-inner">
         <div class="mx-auto w-full max-w-5xl">
-            <div class="space-y-7 lg:grid lg:grid-cols-2 lg:gap-7 lg:space-y-0">
+                <div class="space-y-4 lg:grid lg:grid-cols-2 lg:gap-7 lg:space-y-0">
 
                 <!-- Profile card -->
                 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2">
-                    <div class="relative h-32 w-full overflow-hidden sm:h-40">
+                    <div class="relative h-[104px] w-full overflow-hidden sm:h-40">
                         <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" class="h-full w-full" aria-hidden="true">
                             <defs>
                                 <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
@@ -63,74 +62,69 @@
                                 <rect x="15" y="5" width="20" height="45" fill="#fbbf24"/>
                                 <rect x="35" y="5" width="20" height="45" fill="#38bdf8"/>
                             </g>
-                        </svg>
-                        <img src="{{ $coverPhoto }}" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
-                    </div>
+                         </svg>
+                         <img src="{{ $coverPhoto }}" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
+                         <div class="absolute right-2 top-2 z-10">
+                             <x-share-menu :url="$profileUrl" :title="$artisan->full_name" class="h-8 w-8 !bg-white !text-blue-700 shadow-sm hover:!bg-slate-100" />
+                         </div>
+                     </div>
 
-                    <div class="px-4 pb-5 sm:px-6 sm:pb-6">
-                        <div class="flex flex-wrap items-start justify-between gap-4">
-                            <div class="flex min-w-0 flex-1 items-start gap-4">
-                                <div class="relative -mt-12 h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-slate-100 shadow sm:-mt-16 sm:h-32 sm:w-32">
-                                    <svg viewBox="0 0 40 40" class="h-full w-full" aria-hidden="true">
+                    <div class="px-3 pb-3 sm:px-6 sm:pb-6">
+                        <div class="relative flex min-w-0 items-start gap-3">
+                            <div class="relative -mt-8 h-16 w-16 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-slate-100 shadow sm:-mt-16 sm:h-32 sm:w-32">
+                                     <svg viewBox="0 0 40 40" class="h-full w-full" aria-hidden="true">
                                         <rect width="40" height="40" fill="#334155"/>
                                         <circle cx="20" cy="15" r="8" fill="#cbd5e1"/>
                                         <path d="M4 40 C4 26 36 26 36 40 Z" fill="#94a3b8"/>
                                     </svg>
-                                    <img src="{{ $profilePhoto }}" alt="{{ $artisan->full_name }} photo" class="absolute inset-0 h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
-                                </div>
-
-                                <div class="min-w-0 flex-1 pt-1">
-                                    <p class="break-words text-2xl font-extrabold leading-tight text-slate-900 [overflow-wrap:anywhere] sm:text-3xl">
-                                        {{ $artisan->full_name }}@if ($age !== null) <span class="font-semibold text-slate-700">({{ $age }})</span>@endif
-                                    </p>
-                                    <p class="mt-1 break-words text-sm font-semibold text-slate-800 [overflow-wrap:anywhere] sm:text-base">
-                                        {{ $profession }}{{ filled($profession) ? ' • ' : '' }}{{ $artisan->experienceYears() }} yrs exp.
-                                    </p>
-                                    <p class="mt-1 flex items-center gap-1.5 break-words text-sm text-slate-700 [overflow-wrap:anywhere]">
-                                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                                        {{ $address }}
-                                    </p>
-                                    <p class="mt-1 flex items-center gap-1.5 text-sm text-slate-700">
-                                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path stroke-linecap="round" d="M8 3v4m8-4v4M3.5 10h17"/></svg>
-                                        Joined {{ $artisan->created_at?->format('M Y') }}
-                                    </p>
-                                </div>
+                                     <img src="{{ $profilePhoto }}" alt="{{ $artisan->full_name }} photo" class="absolute inset-0 h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
                             </div>
 
-                            <div class="flex w-full items-end justify-between gap-3 sm:w-auto sm:flex-col sm:items-end sm:border-l sm:border-slate-300 sm:pl-4">
-                                <x-share-menu :url="$profileUrl" :title="$artisan->full_name" class="h-10 w-10 !bg-white !text-slate-900 border border-slate-300 shadow-sm hover:!bg-slate-100" />
-                                <span class="whitespace-nowrap rounded-xl bg-[#d9f7c6] px-3 py-2 text-xl font-extrabold leading-none text-[#15803d] sm:px-4 sm:text-2xl">
+                            <div class="min-w-0 flex-1 pt-1 pr-20 sm:pr-36">
+                                <p class="truncate whitespace-nowrap text-base font-extrabold leading-tight text-slate-900 sm:text-3xl">
+                                    {{ $artisan->full_name }}@if ($age !== null) <span class="font-semibold text-slate-700">({{ $age }})</span>@endif
+                                </p>
+                                <p class="truncate whitespace-nowrap text-[11px] font-semibold leading-tight text-slate-800 sm:mt-1 sm:text-base sm:leading-normal">
+                                    {{ $profession }}{{ filled($profession) ? ' • ' : '' }}{{ $artisan->experienceYears() }} yrs exp.
+                                </p>
+                                <p class="flex items-center gap-1 truncate whitespace-nowrap text-[11px] leading-tight text-slate-700 sm:mt-1 sm:text-sm sm:leading-normal">
+                                    <svg class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                    {{ $address }}
+                                </p>
+                                <p class="flex items-center gap-1 truncate whitespace-nowrap text-[11px] leading-tight text-slate-700 sm:mt-1 sm:text-sm sm:leading-normal">
+                                    <svg class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path stroke-linecap="round" d="M8 3v4m8-4v4M3.5 10h17"/></svg>
+                                    Joined {{ $artisan->created_at?->format('M Y') }}
+                                </p>
+                            </div>
+
+                            <span class="absolute right-0 top-3 whitespace-nowrap rounded-lg bg-[#d9f7c6] px-2 py-1.5 text-xs font-extrabold leading-none text-[#15803d] sm:top-5 sm:px-4 sm:py-2 sm:text-2xl">
                                     @if ($artisan->priceLabel() !== null)
                                         {{ $artisan->priceLabel() }}
                                     @else
-                                        Contact for rate
+                                        Price on request
                                     @endif
-                                </span>
-                            </div>
+                            </span>
                         </div>
 
-                        <div class="mt-5 border-t border-slate-200 pt-4">
+                        <div class="mt-2 sm:mt-4">
                             <div class="flex items-center justify-between gap-3">
-                                <p class="text-lg font-extrabold text-slate-900">Customer satisfaction</p>
-                                <p class="text-3xl font-extrabold leading-none text-slate-900">{{ $satisfaction }}%</p>
+                                <p class="text-sm font-extrabold text-slate-900 sm:text-lg">Customer satisfaction</p>
+                                <p class="text-base font-extrabold leading-none text-slate-900 sm:text-3xl">{{ $satisfaction }}%</p>
                             </div>
-                            <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-200">
+                            <div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-200 sm:mt-2 sm:h-3">
                                 <div class="h-full rounded-full bg-gradient-to-r from-green-700 via-green-500 to-lime-400" style="width: {{ $satisfaction }}%"></div>
                             </div>
 
-                            <div class="mt-3">
+                            <div class="mt-1 sm:mt-2">
                                 <livewire:like-dislike :artisan="$artisan" />
                             </div>
                         </div>
 
-                        <div class="mt-5 border-t border-slate-200 pt-4">
-                            <p class="text-lg font-extrabold text-slate-900">
-                                Customer rating
-                                <span class="text-sm font-semibold text-slate-500">({{ number_format($reviewCount) }} {{ Str::plural('review', $reviewCount) }})</span>
-                            </p>
-                            <div class="mt-3 grid grid-cols-4 gap-2" aria-label="Rating">
+                        <div class="mt-2 sm:mt-3">
+                            <p class="text-sm font-extrabold text-slate-900 sm:text-lg">Customer rating</p>
+                            <div class="mt-1 grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-1.5 sm:mt-2" aria-label="Rating">
                                 @foreach ($ratingOptions as $option)
-                                    <span class="rounded-lg border-2 px-1.5 py-2 text-center text-[11px] font-extrabold leading-none sm:px-2 sm:text-sm {{ $option === $ratingLabel ? 'border-blue-900 bg-blue-900 text-white' : 'border-slate-900 bg-white text-slate-900' }}">{{ $option }}</span>
+                                    <span class="whitespace-nowrap rounded-md border-2 px-1 py-1.5 text-center text-[9px] font-extrabold leading-tight sm:px-2 sm:py-2 sm:text-sm {{ $option === $ratingLabel ? 'border-blue-900 bg-blue-900 text-white' : 'border-slate-900 bg-white text-slate-900' }}">{{ $option }}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -139,36 +133,36 @@
 
                 <!-- Let's Connect -->
                 <div id="connect" class="rounded-2xl border border-slate-200 bg-white p-4 lg:col-span-2" x-data="{ queryOpen: @js($errors->has('phone') || $errors->has('query')), inactiveNotice: false, inactiveNoticeTimer: null, showInactiveNotice() { this.inactiveNotice = true; clearTimeout(this.inactiveNoticeTimer); this.inactiveNoticeTimer = setTimeout(() => { this.inactiveNotice = false; }, 4000); } }">
-                    <div class="flex flex-wrap items-start justify-between gap-4">
-                        <div class="min-w-0">
+                    <div class="flex items-start gap-2 sm:justify-between sm:gap-4">
+                        <div class="min-w-0 flex-1">
                             <h2 class="text-lg font-bold text-slate-900">Let&rsquo;s Connect</h2>
-                            <p class="mt-1 max-w-[20rem] text-xs leading-snug text-slate-700">
+                            <p class="mt-1 max-w-[20rem] text-xs leading-snug text-slate-700 sm:text-sm">
                                 Speaks: {{ $languageSummary !== '' ? $languageSummary : 'Languages not provided' }}
                             </p>
                         </div>
 
-                        <div class="flex w-full items-center gap-4 sm:w-auto sm:justify-end">
+                        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                             @if ($artisan->is_active && $callHref)
-                                <a href="{{ $callHref }}" class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-colors hover:bg-emerald-600" aria-label="Call">
+                                <a href="{{ $callHref }}" class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-colors hover:bg-emerald-600 sm:h-12 sm:w-12" aria-label="Call">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </a>
                             @else
-                                <button type="button" @if (! $artisan->is_active) @click="showInactiveNotice()" aria-disabled="true" @endif class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-colors @if ($artisan->is_active) hover:bg-emerald-600 @else cursor-not-allowed opacity-60 @endif" aria-label="{{ $artisan->is_active ? 'Call' : 'Call unavailable' }}">
+                                <button type="button" @if (! $artisan->is_active) @click="showInactiveNotice()" aria-disabled="true" @endif class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-colors sm:h-12 sm:w-12 @if ($artisan->is_active) hover:bg-emerald-600 @else cursor-not-allowed opacity-60 @endif" aria-label="{{ $artisan->is_active ? 'Call' : 'Call unavailable' }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </button>
                             @endif
 
                             @if ($messageHref)
-                                <a href="{{ $messageHref }}" @if (str_starts_with($messageHref, 'http')) target="_blank" rel="noopener" @endif class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm transition-colors hover:bg-blue-600" aria-label="Message">
+                                <a href="{{ $messageHref }}" @if (str_starts_with($messageHref, 'http')) target="_blank" rel="noopener" @endif class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm transition-colors hover:bg-blue-600 sm:h-12 sm:w-12" aria-label="Message">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
                                 </a>
                             @else
-                                <button type="button" class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm" aria-label="Message">
+                                <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm sm:h-12 sm:w-12" aria-label="Message">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
                                 </button>
                             @endif
 
-                            <button type="button" class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-600 text-white shadow-sm transition-colors hover:bg-rose-700" aria-label="Send a query" aria-haspopup="dialog" @click="queryOpen = true">
+                            <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-rose-600 text-white shadow-sm transition-colors hover:bg-rose-700 sm:h-12 sm:w-12" aria-label="Send a query" aria-haspopup="dialog" @click="queryOpen = true">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                             </button>
                         </div>
@@ -220,7 +214,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="block text-lg font-bold text-slate-900">Personal Statement</span>
                         @if ($videoCvUrl)
-                            <a href="{{ $videoCvUrl }}" target="_blank" rel="noopener" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100" title="View attached file" aria-label="View attached file">
+                            <a href="{{ $videoCvUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-slate-600 transition hover:text-slate-900" title="View attached file" aria-label="View attached file">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                             </a>
                         @endif
@@ -264,7 +258,7 @@
                                 <p class="mt-1 break-words text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{{ $serviceSummary }}</p>
                             </div>
                             @if ($serviceImageUrl)
-                                <a href="{{ $serviceImageUrl }}" target="_blank" rel="noopener" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100" title="View service attachment" aria-label="View service attachment">
+                                <a href="{{ $serviceImageUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-slate-600 transition hover:text-slate-900" title="View service attachment" aria-label="View service attachment">
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                                 </a>
                             @endif

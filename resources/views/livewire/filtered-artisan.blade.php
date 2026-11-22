@@ -64,26 +64,26 @@
                             </a>
                         </div>
 
-                        <div class="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
+                        <div class="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:gap-3">
                             <div class="min-w-0">
-                                <p class="break-words text-base font-extrabold leading-tight text-slate-900">{{ $artisan->full_name }}</p>
+                                <p class="truncate text-base font-extrabold leading-tight text-slate-900">{{ $artisan->full_name }}</p>
                                 <p class="mt-1 truncate text-xs font-semibold text-slate-700">
                                     {{ $artisan->profession ?: $artisan->category?->name }}
                                 </p>
                                 <p class="mt-1 flex items-center gap-1 truncate text-xs text-slate-500">
-                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                     {{ $artisan->city?->name ?: ($artisan->state?->name ?: $artisan->country?->name) }}
                                 </p>
                             </div>
-                            <div class="flex w-28 shrink-0 flex-col items-center justify-center border-x border-slate-500 px-4 text-center">
-                                <p class="text-2xl font-extrabold leading-none text-slate-900">{{ $artisan->satisfactionPercentage() }}%</p>
-                                <p class="mt-1 whitespace-nowrap text-[11px] font-semibold text-slate-500">satisfaction rate</p>
+                            <div class="flex w-20 shrink-0 flex-col items-center justify-center px-1 text-center sm:w-28 sm:px-3">
+                                <p class="text-xl font-extrabold leading-none text-slate-900 sm:text-2xl">{{ $artisan->satisfactionPercentage() }}%</p>
+                                <p class="mt-1 whitespace-nowrap text-[9px] font-semibold text-slate-500 sm:text-[11px]">satisfaction rate</p>
                             </div>
-                            <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-3 py-2 text-sm font-extrabold text-[#15803d]">
+                            <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-2.5 py-1.5 text-xs font-extrabold text-[#15803d] sm:px-3 sm:py-2 sm:text-sm">
                                 @if ($artisan->priceLabel() !== null)
                                     {{ $artisan->priceLabel() }}
                                 @else
-                                    Contact for rate
+                                    Price on request
                                 @endif
                             </span>
                         </div>
