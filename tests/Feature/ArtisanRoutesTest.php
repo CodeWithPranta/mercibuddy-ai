@@ -315,7 +315,7 @@ test('listing and profile show the artisan pricing rate type', function () {
         ->assertOk()
         ->assertSee('€50/day')
         ->assertSee('Free')
-        ->assertSee('Price on request')
+        ->assertSee('On request')
         ->assertDontSee('€40')
         ->assertDontSee('€15');
 

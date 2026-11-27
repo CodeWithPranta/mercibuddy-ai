@@ -54,7 +54,8 @@ a {
 
   /* Landing page: one flat icy-teal surface shared by page, header and footer. */
   .landing-home {
-     background: #c2ffe1;
+    background: #c2ffe1;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   }
 
   .landing-locked {
@@ -145,7 +146,7 @@ a {
   .app-category-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
   .app-category-scroll::-webkit-scrollbar { display: none; }
   .app-category-list { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-  .app-category-button { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 12px; border: 1px solid #d4e8f1; border-radius: 14px; background: #fff; color: #123f57; font-size: 15px; font-weight: 700; letter-spacing: .1px; text-align: left; transition: border-color .18s, box-shadow .18s, transform .18s, background .18s; }
+  .app-category-button { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 12px; border: 1px solid #d4e8f1; border-radius: 14px; background: #fff; color: #043c2c; font-size: 17px; font-weight: 700; letter-spacing: .1px; text-align: left; transition: border-color .18s, box-shadow .18s, transform .18s, background .18s; }
   .app-category-button svg { width: 18px; height: 18px; margin-left: auto; color: #0873bb; flex-shrink: 0; }
   .app-category-button:hover { border-color: #0f5132; box-shadow: 0 6px 16px rgba(15, 81, 50, .16); transform: translateY(-1px); }
   .app-category-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: #e7f4fc; color: #0873bb; flex-shrink: 0; }
@@ -389,7 +390,7 @@ a {
      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
      font-weight: 700;
      letter-spacing: -0.055em;
-     font-size: clamp(32px, 8vw, 56px);
+     font-size: clamp(30px, 7.5vw, 54px);
      line-height: 1.02;
      white-space: normal;
      color: #000b3d;
@@ -409,9 +410,13 @@ a {
 
   .landing-home .app-search-card {
     margin-top: 15px;
-    background: #0f5132;
+    background: #043c2c;
     border-color: #1f7a55;
     box-shadow: 0 18px 40px rgba(6, 46, 30, .25);
+  }
+
+  .landing-home .app-category-button {
+    font-size: 15px;
   }
 
   .landing-home .app-category-head h2 {

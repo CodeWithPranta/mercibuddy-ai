@@ -27,12 +27,9 @@
     $satisfaction = (int) $artisan->satisfactionPercentage();
     $ratingLabel = $satisfaction >= 80 ? 'Excellent' : ($satisfaction >= 60 ? 'Good' : ($satisfaction >= 40 ? 'Average' : 'Needs Improvement'));
     $ratingOptions = ['Excellent', 'Good', 'Average', 'Needs Improvement'];
-    $videoCvUrl = filled($artisan->video_cv)
-        ? (str_starts_with((string) $artisan->video_cv, 'http')
-            ? $artisan->video_cv
-            : (\Illuminate\Support\Facades\Storage::disk('public')->exists((string) $artisan->video_cv)
-                ? asset('storage/'.$artisan->video_cv)
-                : null))
+    $cvUrl = filled($artisan->video_cv)
+        && \Illuminate\Support\Facades\Storage::disk('public')->exists((string) $artisan->video_cv)
+        ? asset('storage/'.$artisan->video_cv)
         : null;
 @endphp
 
@@ -97,7 +94,7 @@
                                 </p>
                             </div>
 
-                            <span class="absolute right-0 top-3 whitespace-nowrap rounded-lg bg-[#d9f7c6] px-2 py-1.5 text-xs font-extrabold leading-none text-[#15803d] sm:top-5 sm:px-4 sm:py-2 sm:text-2xl">
+                            <span class="absolute right-0 top-3 whitespace-nowrap rounded-lg bg-[#d9f7c6] px-2 py-1.5 text-xs font-extrabold leading-none text-[#043c2c] sm:top-5 sm:px-4 sm:py-2 sm:text-2xl">
                                     @if ($artisan->priceLabel() !== null)
                                         {{ $artisan->priceLabel() }}
                                     @else
@@ -108,14 +105,14 @@
 
                         <div class="mt-2 sm:mt-4">
                             <div class="flex items-center justify-between gap-3">
-                                <p class="text-sm font-extrabold text-slate-900 sm:text-lg">Customer satisfaction</p>
-                                <p class="text-base font-extrabold leading-none text-slate-900 sm:text-3xl">{{ $satisfaction }}%</p>
+                                <p class="text-base font-extrabold text-slate-900 sm:text-lg">Customer satisfaction</p>
+                                <p class="text-lg font-extrabold leading-none text-slate-900 sm:text-3xl">{{ $satisfaction }}%</p>
                             </div>
-                            <div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-200 sm:mt-2 sm:h-3">
+                            <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-200">
                                 <div class="h-full rounded-full bg-gradient-to-r from-green-700 via-green-500 to-lime-400" style="width: {{ $satisfaction }}%"></div>
                             </div>
 
-                            <div class="mt-1 sm:mt-2">
+                            <div class="mt-2">
                                 <livewire:like-dislike :artisan="$artisan" />
                             </div>
                         </div>
@@ -124,7 +121,7 @@
                             <p class="text-sm font-extrabold text-slate-900 sm:text-lg">Customer rating</p>
                             <div class="mt-1 grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-1.5 sm:mt-2" aria-label="Rating">
                                 @foreach ($ratingOptions as $option)
-                                    <span class="whitespace-nowrap rounded-md border-2 px-1 py-1.5 text-center text-[9px] font-extrabold leading-tight sm:px-2 sm:py-2 sm:text-sm {{ $option === $ratingLabel ? 'border-blue-900 bg-blue-900 text-white' : 'border-slate-900 bg-white text-slate-900' }}">{{ $option }}</span>
+                                    <span class="whitespace-nowrap rounded-md border-2 px-1 py-1.5 text-center text-[9px] font-extrabold leading-tight sm:px-2 sm:py-2 sm:text-sm {{ $satisfaction > 0 && $option === $ratingLabel ? 'border-blue-900 bg-blue-900 text-white' : 'border-slate-900 bg-white text-slate-900' }}">{{ $option }}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -213,8 +210,8 @@
                 <div class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-4">
                     <div class="flex items-center justify-between gap-2">
                         <span class="block text-lg font-bold text-slate-900">Personal Statement</span>
-                        @if ($videoCvUrl)
-                            <a href="{{ $videoCvUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-slate-600 transition hover:text-slate-900" title="View attached file" aria-label="View attached file">
+                        @if ($cvUrl)
+                            <a href="{{ $cvUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-slate-600 transition hover:text-slate-900" title="View CV (PDF)" aria-label="View CV (PDF)">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                             </a>
                         @endif
@@ -245,23 +242,23 @@
 
                             $serviceSummary = Str::limit(trim(strip_tags((string) $service->content)), 90);
                         @endphp
-                        <div class="mb-3 flex items-start gap-3 rounded-xl border border-slate-300 bg-white p-2.5 last:mb-0">
-                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+                        <div class="mb-3 overflow-hidden rounded-xl border border-slate-300 bg-white last:mb-0">
+                            <div class="relative flex h-32 w-full items-center justify-center overflow-hidden bg-slate-100 sm:h-44">
                                 @if ($serviceImageUrl)
                                     <img src="{{ $serviceImageUrl }}" alt="{{ $service->title }}" class="h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'">
                                 @else
                                     <svg class="h-7 w-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                                 @endif
+                                @if ($serviceImageUrl)
+                                    <a href="{{ $serviceImageUrl }}" target="_blank" rel="noopener" class="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:bg-white hover:text-slate-900" title="View service attachment" aria-label="View service attachment">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                    </a>
+                                @endif
                             </div>
-                            <div class="min-w-0 flex-1">
-                                <span class="break-words font-bold text-slate-900 [overflow-wrap:anywhere]">{{ $service->title }}</span>
+                            <div class="min-w-0 p-3">
+                                <span class="block break-words font-bold text-slate-900 [overflow-wrap:anywhere]">{{ $service->title }}</span>
                                 <p class="mt-1 break-words text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{{ $serviceSummary }}</p>
                             </div>
-                            @if ($serviceImageUrl)
-                                <a href="{{ $serviceImageUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 shrink-0 items-center justify-center text-slate-600 transition hover:text-slate-900" title="View service attachment" aria-label="View service attachment">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                                </a>
-                            @endif
                         </div>
                     @empty
                         <div class="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white/60 px-6 py-10 text-center">

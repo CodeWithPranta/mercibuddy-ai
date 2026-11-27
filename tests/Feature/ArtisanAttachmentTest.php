@@ -9,7 +9,8 @@ use App\Models\Service;
 use App\Models\State;
 use App\Models\User;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\FileUpload;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 
@@ -57,7 +58,7 @@ function makeAttachmentCustomer(string $suffix): User
     ]);
 }
 
-test('the artisan dashboard profile form accepts a video cv link', function () {
+test('the artisan dashboard profile form accepts a pdf cv upload', function () {
     $owner = makeAttachmentCustomer('profile-form');
     $owner->forceFill(['user_type' => 2])->save();
     makeAttachmentArtisan('profile-form', $owner);
@@ -68,10 +69,10 @@ test('the artisan dashboard profile form accepts a video cv link', function () {
     $form = Livewire::test(ArtisanProfile::class)->instance()->getSchema('form');
 
     expect($form->getComponentByStatePath('video_cv'))
-        ->toBeInstanceOf(TextInput::class);
+        ->toBeInstanceOf(FileUpload::class);
 });
 
-test('the paperclip icon only appears when a video cv is attached', function () {
+test('the paperclip icon only appears when a pdf cv is attached', function () {
     $artisan = makeAttachmentArtisan('attachment');
 
     $this->actingAs(makeAttachmentCustomer('attachment-viewer'))
@@ -81,9 +82,10 @@ test('the paperclip icon only appears when a video cv is attached', function () 
         ]))
         ->assertOk()
         ->assertSee('Personal Statement')
-        ->assertDontSee('View attached file');
+        ->assertDontSee('View CV (PDF)');
 
-    $artisan->update(['video_cv' => 'https://example.com/video-cv.mp4']);
+    Storage::disk('public')->put('artisan-cvs/profile.pdf', '%PDF-1.4 test');
+    $artisan->update(['video_cv' => 'artisan-cvs/profile.pdf']);
 
     $this->actingAs(makeAttachmentCustomer('attachment-viewer-2'))
         ->get(route('artisan.show', [
@@ -91,10 +93,10 @@ test('the paperclip icon only appears when a video cv is attached', function () 
             'slug' => Str::slug($artisan->full_name),
         ]))
         ->assertOk()
-        ->assertSee('View attached file')
-        ->assertSee('https://example.com/video-cv.mp4');
+        ->assertSee('View CV (PDF)')
+        ->assertSee('storage/artisan-cvs/profile.pdf');
 
-    $artisan->update(['video_cv' => 'attachments/missing-'.Str::random(8).'.mp4']);
+    $artisan->update(['video_cv' => 'artisan-cvs/missing-'.Str::random(8).'.pdf']);
 
     $this->actingAs(makeAttachmentCustomer('attachment-viewer-3'))
         ->get(route('artisan.show', [
@@ -102,7 +104,7 @@ test('the paperclip icon only appears when a video cv is attached', function () 
             'slug' => Str::slug($artisan->full_name),
         ]))
         ->assertOk()
-        ->assertDontSee('View attached file');
+        ->assertDontSee('View CV (PDF)');
 });
 
 test('the service attachment icon links to an available service image', function () {

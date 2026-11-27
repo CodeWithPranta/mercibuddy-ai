@@ -35,7 +35,7 @@
                         $profileUrl = route('artisan.show', ['artisan' => $artisan->id, 'slug' => Str::slug($artisan->full_name)]);
                         $skills = array_slice(array_values(array_filter((array) $artisan->skills)), 0, 5);
                     @endphp
-                    <article class="relative flex min-h-[190px] flex-col rounded-2xl border-2 border-[#0f5132] bg-white p-3 shadow-sm transition hover:border-[#0b3d26] hover:shadow-md sm:p-4">
+                    <article class="relative flex min-h-[190px] flex-col rounded-2xl border-2 border-slate-300 bg-white p-3 shadow-sm transition hover:border-slate-400 hover:shadow-md sm:p-4">
                         <div class="grid flex-1 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 pt-2 sm:gap-4">
                             <div class="flex flex-col items-start">
                                 <span class="mb-2 inline-flex h-4 w-9 items-center rounded-full bg-slate-200" title="{{ $artisan->is_active ? 'Active' : 'Out of service' }}" aria-label="{{ $artisan->is_active ? 'Active' : 'Out of service' }}" role="status">
@@ -70,7 +70,7 @@
                                 <p class="mt-1 truncate text-xs font-semibold text-slate-700">
                                     {{ $artisan->profession ?: $artisan->category?->name }}
                                 </p>
-                                <p class="mt-1 flex items-center gap-1 truncate text-xs text-slate-500">
+                                <p class="mt-1 flex items-center gap-1 truncate text-xs text-slate-700">
                                     <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                     {{ $artisan->city?->name ?: ($artisan->state?->name ?: $artisan->country?->name) }}
                                 </p>
@@ -79,11 +79,12 @@
                                 <p class="text-xl font-extrabold leading-none text-slate-900 sm:text-2xl">{{ $artisan->satisfactionPercentage() }}%</p>
                                 <p class="mt-1 whitespace-nowrap text-[9px] font-semibold text-slate-500 sm:text-[11px]">satisfaction rate</p>
                             </div>
-                            <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-2.5 py-1.5 text-xs font-extrabold text-[#15803d] sm:px-3 sm:py-2 sm:text-sm">
-                                @if ($artisan->priceLabel() !== null)
-                                    {{ $artisan->priceLabel() }}
+                            <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-2.5 py-1.5 text-xs font-extrabold text-[#043c2c] sm:px-3 sm:py-2 sm:text-sm">
+                                @php($priceLabel = $artisan->priceLabel())
+                                @if ($priceLabel === null || $priceLabel === 'Price on request')
+                                    On request
                                 @else
-                                    Price on request
+                                    {{ $priceLabel }}
                                 @endif
                             </span>
                         </div>

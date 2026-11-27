@@ -248,18 +248,22 @@ class ArtisanProfile extends Page implements HasForms
                     ]),
 
                 Section::make('About you')
-                    ->description('Write a professional introduction and link a video CV or portfolio.')
+                    ->description('Write a professional introduction and upload your CV as a PDF.')
                     ->icon('heroicon-o-document-text')
                     ->schema([
                         RichEditor::make('biography')
                             ->label('Write about yourself')
                             ->required(),
-                        TextInput::make('video_cv')
-                            ->label('Video CV link (optional)')
-                            ->url()
-                            ->maxLength(2048)
-                            ->placeholder('https://www.youtube.com/watch?v=...')
-                            ->helperText('Paste a link to your video CV or portfolio. A paperclip link is shown on your public profile only when a link is provided.'),
+                        FileUpload::make('video_cv')
+                            ->label('CV PDF (optional)')
+                            ->acceptedFileTypes(['application/pdf'])
+                            ->maxSize(10240)
+                            ->disk('public')
+                            ->directory('artisan-cvs')
+                            ->visibility('public')
+                            ->downloadable()
+                            ->openable()
+                            ->helperText('Upload one PDF CV. A paperclip link is shown on your public profile when the file is available.'),
                     ]),
             ])
             ->statePath('data');
