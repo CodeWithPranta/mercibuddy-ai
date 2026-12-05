@@ -80,7 +80,9 @@
                                 <p class="mt-1 whitespace-nowrap text-[9px] font-semibold text-slate-500 sm:text-[11px]">satisfaction rate</p>
                             </div>
                             <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-2.5 py-1.5 text-xs font-extrabold text-[#043c2c] sm:px-3 sm:py-2 sm:text-sm">
-                                @php($priceLabel = $artisan->priceLabel())
+                                @php
+                                    $priceLabel = $artisan->priceLabel();
+                                @endphp
                                 @if ($priceLabel === null || $priceLabel === 'Price on request')
                                     On request
                                 @else

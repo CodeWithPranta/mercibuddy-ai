@@ -40,6 +40,15 @@ class ServiceResource extends Resource
                 FileUpload::make('featured_image')
                     ->image()
                     ->required(),
+                FileUpload::make('pdf_attachment')
+                    ->label('Service PDF (optional)')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->maxSize(10240)
+                    ->disk('public')
+                    ->directory('service-pdfs')
+                    ->visibility('public')
+                    ->downloadable()
+                    ->openable(),
                 Textarea::make('content')
                     ->placeholder('Write service details in 50 to 200 characters..')
                     ->required()

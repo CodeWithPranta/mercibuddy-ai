@@ -115,8 +115,11 @@ test('the service attachment icon links to an available service image', function
         'user_id' => $artisan->user_id,
         'slug' => 'deep-cleaning-service-link',
         'featured_image' => 'https://example.com/service.jpg',
+        'pdf_attachment' => 'service-pdfs/service.pdf',
         'content' => 'A thorough deep cleaning service for homes and offices.',
     ]);
+
+    Storage::disk('public')->put('service-pdfs/service.pdf', '%PDF-1.4 service');
 
     $this->actingAs(makeAttachmentCustomer('service-link-viewer'))
         ->get(route('artisan.show', [
@@ -124,8 +127,8 @@ test('the service attachment icon links to an available service image', function
             'slug' => Str::slug($artisan->full_name),
         ]))
         ->assertOk()
-        ->assertSee('View service attachment')
-        ->assertSee('https://example.com/service.jpg');
+        ->assertSee('View service PDF')
+        ->assertSee('storage/service-pdfs/service.pdf');
 });
 
 test('the service attachment icon is hidden when no service file is available', function () {
@@ -136,6 +139,7 @@ test('the service attachment icon is hidden when no service file is available', 
         'user_id' => $artisan->user_id,
         'slug' => 'deep-cleaning-service-missing',
         'featured_image' => 'services/missing-'.Str::random(12).'.jpg',
+        'pdf_attachment' => 'service-pdfs/missing-'.Str::random(12).'.pdf',
         'content' => 'A thorough deep cleaning service for homes and offices.',
     ]);
 
@@ -145,5 +149,5 @@ test('the service attachment icon is hidden when no service file is available', 
             'slug' => Str::slug($artisan->full_name),
         ]))
         ->assertOk()
-        ->assertDontSee('View service attachment');
+        ->assertDontSee('View service PDF');
 });

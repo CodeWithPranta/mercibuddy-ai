@@ -9,5 +9,5 @@ class Service extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'user_id', 'slug', 'featured_image', 'content'];
+    protected $fillable = ['title', 'user_id', 'slug', 'featured_image', 'pdf_attachment', 'content'];
 }
