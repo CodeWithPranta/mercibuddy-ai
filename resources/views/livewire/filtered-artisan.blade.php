@@ -16,11 +16,18 @@
                 <input wire:model.live.debounce.300ms="search" id="artisan-search" type="text" placeholder="Search by name, skill or area..." autocomplete="off">
             </form>
             <label class="app-searchbar-sort">
-                <select wire:model.live="sort" aria-label="Sort artisans" class="!pl-3">
+                <svg class="app-searchbar-sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16l-6 7v5l-4 2v-7L4 5Z" />
+                </svg>
+                <select wire:model.live="sort" aria-label="Sort artisans">
+                    <option value="">Apply filter</option>
                     @foreach ($this->sortOptions() as $value => $label)
-                        <option value="{{ $value }}">Sort by: {{ $label }}</option>
+                        <option value="{{ $value }}">{{ $label }}</option>
                     @endforeach
                 </select>
+                <svg class="app-searchbar-sort-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                </svg>
             </label>
         </div>
         <div wire:loading class="app-loading">Searching...</div>
@@ -56,7 +63,7 @@
                             <a href="{{ $profileUrl }}" wire:navigate.hover class="block w-full">
                                 <div class="flex h-[112px] w-full flex-col content-start items-start gap-[3px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                                     @forelse ($skills as $skill)
-                                        <span class="block w-fit max-w-full truncate text-[12px] font-semibold leading-[1.3] text-slate-700">{{ $skill }}</span>
+                                        <span class="block w-fit max-w-full truncate text-[12px] font-normal leading-[1.3] text-slate-700">{{ $skill }}</span>
                                     @empty
                                         <span class="text-[13px] font-medium leading-[1.5] text-slate-500">No skills added yet</span>
                                     @endforelse
@@ -76,10 +83,10 @@
                                 </p>
                             </div>
                             <div class="flex w-20 shrink-0 flex-col items-center justify-center px-1 text-center sm:w-28 sm:px-3">
-                                <p class="text-xl font-extrabold leading-none text-slate-900 sm:text-2xl">{{ $artisan->satisfactionPercentage() }}%</p>
-                                <p class="mt-1 whitespace-nowrap text-[9px] font-semibold text-slate-500 sm:text-[11px]">satisfaction rate</p>
+                                <p class="text-xl font-extrabold leading-none text-[#0a5c96] sm:text-2xl">{{ $artisan->satisfactionPercentage() }}%</p>
+                                <p class="mt-1 whitespace-nowrap text-[9px] font-semibold text-[#0a5c96] sm:text-[11px]">satisfaction rate</p>
                             </div>
-                            <span class="justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] px-2.5 py-1.5 text-xs font-extrabold text-[#043c2c] sm:px-3 sm:py-2 sm:text-sm">
+                            <span class="flex h-9 w-24 items-center justify-center justify-self-end whitespace-nowrap rounded-full bg-[#d9f7c6] text-xs font-extrabold text-[#043c2c] sm:h-10 sm:w-28 sm:text-sm">
                                 @php
                                     $priceLabel = $artisan->priceLabel();
                                 @endphp

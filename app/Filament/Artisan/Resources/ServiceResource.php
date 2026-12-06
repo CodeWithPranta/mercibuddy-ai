@@ -49,6 +49,11 @@ class ServiceResource extends Resource
                     ->visibility('public')
                     ->downloadable()
                     ->openable(),
+                TextInput::make('video_link')
+                    ->label('Service video link (optional)')
+                    ->url()
+                    ->maxLength(2048)
+                    ->placeholder('https://www.youtube.com/watch?v=...'),
                 Textarea::make('content')
                     ->placeholder('Write service details in 50 to 200 characters..')
                     ->required()

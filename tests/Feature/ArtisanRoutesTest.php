@@ -141,6 +141,9 @@ test('artisan profile edit page includes the skills field', function () {
         ->get('/artisan/artisan-profile')
         ->assertOk()
         ->assertSee('Skills')
+        ->assertSee('x-on:keydown.capture', false)
+        ->assertSee('minlength="3"', false)
+        ->assertSee('maxlength="35"', false)
         ->assertSee('State')
         ->assertDontSee('All Rights Reserved');
 });
@@ -248,6 +251,36 @@ test('artisan profile requires between three and five skills', function () {
     expect($seeded['liked']->fresh()->skills)->toBe(['One', 'Two', 'Three']);
 });
 
+test('artisan profile requires each skill to be between three and thirty-five characters', function () {
+    seedRouteDirectory();
+
+    $user = User::where('email', 'liked@test.com')->firstOrFail();
+    $user->forceFill(['email_verified_at' => now()])->save();
+
+    $this->actingAs($user);
+    Filament::setCurrentPanel(Filament::getPanel('artisan'));
+
+    $requiredFields = [
+        'cover_photo' => UploadedFile::fake()->image('cover.jpg'),
+        'profile_photo' => UploadedFile::fake()->image('profile.jpg'),
+    ];
+
+    Livewire::test(ArtisanProfile::class)
+        ->fillForm([...$requiredFields, 'skills' => ['AB', 'Valid skill', 'Another skill']])
+        ->call('save')
+        ->assertHasFormErrors(['skills.0']);
+
+    Livewire::test(ArtisanProfile::class)
+        ->fillForm([...$requiredFields, 'skills' => [str_repeat('A', 36), 'Valid skill', 'Another skill']])
+        ->call('save')
+        ->assertHasFormErrors(['skills.0']);
+
+    Livewire::test(ArtisanProfile::class)
+        ->fillForm([...$requiredFields, 'skills' => ['ABC', str_repeat('A', 35), 'Another skill']])
+        ->call('save')
+        ->assertHasNoFormErrors(['skills']);
+});
+
 test('artisan profile can be created without profession type, experience and education', function () {
     $seeded = seedRouteDirectory();
 
@@ -339,6 +372,17 @@ test('listing can be sorted by price and satisfaction', function () {
     $this->get('/artisans/bangladesh/cleaning?sort=satisfaction_desc')
         ->assertOk()
         ->assertSeeInOrder(['Liked Artisan', 'Veteran Artisan', 'Rookie Artisan']);
+});
+
+test('listing sort control starts with a neutral apply filter placeholder', function () {
+    seedRouteDirectory();
+
+    $this->get('/artisans/bangladesh/cleaning')
+        ->assertOk()
+        ->assertSee('Apply filter')
+        ->assertSee('app-searchbar-sort-icon', false)
+        ->assertSee('app-searchbar-sort-chevron', false)
+        ->assertDontSee('Sort by');
 });
 
 test('country list is ordered alphabetically', function () {

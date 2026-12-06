@@ -18,15 +18,15 @@ class FilteredArtisan extends Component
     public $search = '';
 
     #[Url('sort')]
-    public $sort = 'recommended';
+    public ?string $sort = null;
 
     public function mount(int $countryId, int $categoryId): void
     {
         $this->countryId = $countryId;
         $this->categoryId = $categoryId;
 
-        if (! in_array($this->sort, array_keys($this->sortOptions()), true)) {
-            $this->sort = 'recommended';
+        if (filled($this->sort) && ! in_array($this->sort, array_keys($this->sortOptions()), true)) {
+            $this->sort = null;
         }
     }
 

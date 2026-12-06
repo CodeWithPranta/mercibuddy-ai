@@ -320,15 +320,23 @@ a {
   .app-results-count strong { color: inherit; font-size: inherit; font-weight: 800; }
   .app-searchbar { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
   .app-searchbar-field { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; outline: none; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
-  .app-searchbar-field:focus-within { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(14, 165, 233, .12); outline: none; }
+  .app-searchbar-field:focus-within { border-color: #93c5fd; background: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); outline: none; }
   .app-searchbar-field svg { width: 18px; height: 18px; color: #7b97a6; flex-shrink: 0; }
-  .app-searchbar-field input, .app-searchbar-field input:focus, .app-searchbar-field input:focus-visible { width: 100%; border: 0; outline: none; box-shadow: none; background: transparent; color: #123f57; font-size: 14px; font-weight: 500; }
-  .app-searchbar-sort { display: flex; align-items: center; gap: 8px; color: #4f6f80; font-size: 13px; font-weight: 700; }
-  .app-searchbar-sort select { width: 100%; min-width: 0; flex: 1; height: 50px; padding: 0 12px; overflow: hidden; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; color: #334155; font-size: 13.5px; font-weight: 700; outline: none; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); text-overflow: ellipsis; }
+  .app-searchbar-field input, .app-searchbar-field input:focus, .app-searchbar-field input:focus-visible { width: 100%; border: 0; outline: none; box-shadow: none; background: transparent; color: #64748b; font-size: 14px; font-weight: 400; }
+  .app-searchbar-field input::placeholder { color: #64748b; opacity: 1; }
+  .app-searchbar-sort { position: relative; display: flex; align-items: center; width: 100%; color: #123f57; font-size: 14px; font-weight: 400; }
+  .app-searchbar-sort-icon, .app-searchbar-sort-chevron { position: absolute; top: 50%; width: 16px; height: 16px; color: #64748b; pointer-events: none; transform: translateY(-50%); }
+  .app-searchbar-sort-icon { left: 14px; width: 18px; height: 18px; color: #7b97a6; }
+  .app-searchbar-sort-chevron { right: 14px; }
+  .app-searchbar-sort select { width: 100%; min-width: 0; height: 50px; padding: 0 40px 0 52px; overflow: hidden; appearance: none; -webkit-appearance: none; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; color: #64748b; font-family: inherit; font-size: 14px; font-weight: 400; line-height: 1.2; outline: none; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); text-overflow: ellipsis; cursor: pointer; }
+  .app-searchbar-sort select:focus-visible { border-color: #93c5fd; background: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
 
   @media (max-width: 639px) {
     .app-searchbar-sort { width: 100%; }
-    .app-searchbar-sort select { height: 44px; padding: 0 10px; font-size: 12px; }
+    .app-searchbar-sort-chevron { width: 15px; height: 15px; }
+    .app-searchbar-sort-icon { left: 14px; width: 18px; height: 18px; }
+    .app-searchbar-sort-chevron { right: 12px; }
+    .app-searchbar-sort select { height: 50px; padding: 0 36px 0 52px; font-size: 14px; }
   }
 
   .app-artisan-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px; background: #0f5132; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .18s, transform .18s; }
@@ -390,7 +398,7 @@ a {
      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
      font-weight: 700;
      letter-spacing: -0.055em;
-     font-size: clamp(30px, 7.5vw, 54px);
+     font-size: clamp(29px, 7.2vw, 52px);
      line-height: 1.02;
      white-space: normal;
      color: #000b3d;

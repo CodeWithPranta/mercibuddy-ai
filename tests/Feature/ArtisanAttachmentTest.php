@@ -116,6 +116,7 @@ test('the service attachment icon links to an available service image', function
         'slug' => 'deep-cleaning-service-link',
         'featured_image' => 'https://example.com/service.jpg',
         'pdf_attachment' => 'service-pdfs/service.pdf',
+        'video_link' => 'https://www.youtube.com/watch?v=example',
         'content' => 'A thorough deep cleaning service for homes and offices.',
     ]);
 
@@ -127,6 +128,8 @@ test('the service attachment icon links to an available service image', function
             'slug' => Str::slug($artisan->full_name),
         ]))
         ->assertOk()
+        ->assertSee('Watch service video')
+        ->assertSee('https://www.youtube.com/watch?v=example')
         ->assertSee('View service PDF')
         ->assertSee('storage/service-pdfs/service.pdf');
 });

@@ -107,12 +107,51 @@ class ArtisanProfile extends Page implements HasForms
                             ->maxValue(100),
                         TagsInput::make('skills')
                             ->label('Skills')
-                            ->helperText('Add 3 to 5 skills. These are shown on your listing card.')
+                            ->helperText('Add 3 to 5 skills, each 3–35 characters long. These are shown on your listing card.')
                             ->required(fn (Get $get): bool => filled($get('profession')))
                             ->rules(fn (Get $get): array => filled($get('profession'))
                                 ? ['array', 'min:3', 'max:5']
                                 : [])
-                            ->nestedRecursiveRules(['string', 'max:50'])
+                            ->nestedRecursiveRules(['string', 'min:3', 'max:35'])
+                            ->trim()
+                            ->extraInputAttributes([
+                                'minlength' => 3,
+                                'maxlength' => 35,
+                                'x-on:keydown.capture' => <<<'JS'
+                                    if (['Enter', 'Tab'].includes($event.key)) {
+                                        const tag = $el.value.trim();
+
+                                        if (tag !== '' && (tag.length < 3 || tag.length > 35)) {
+                                            $event.preventDefault();
+                                            $event.stopImmediatePropagation();
+                                            $el.setCustomValidity('Each skill must be between 3 and 35 characters.');
+                                            $el.reportValidity();
+                                        }
+                                    }
+                                JS,
+                                'x-on:blur.capture' => <<<'JS'
+                                    const tag = $el.value.trim();
+
+                                    if (tag !== '' && (tag.length < 3 || tag.length > 35)) {
+                                        $event.stopImmediatePropagation();
+                                        $el.setCustomValidity('Each skill must be between 3 and 35 characters.');
+                                        $el.reportValidity();
+                                    }
+                                JS,
+                                'x-on:paste.capture' => <<<'JS'
+                                    const pasted = ($event.clipboardData ?? window.clipboardData)?.getData('text')?.trim() ?? '';
+
+                                    if (pasted !== '' && (pasted.length < 3 || pasted.length > 35)) {
+                                        $event.preventDefault();
+                                        $event.stopImmediatePropagation();
+                                        $el.setCustomValidity('Each skill must be between 3 and 35 characters.');
+                                        $el.reportValidity();
+                                    }
+                                JS,
+                                'x-on:input' => <<<'JS'
+                                    $el.setCustomValidity('')
+                                JS,
+                            ])
                             ->visible(fn (Get $get): bool => filled($get('profession')))
                             ->reorderable()
                             ->columnSpanFull(),
