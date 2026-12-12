@@ -55,10 +55,9 @@ class ServiceResource extends Resource
                     ->maxLength(2048)
                     ->placeholder('https://www.youtube.com/watch?v=...'),
                 Textarea::make('content')
-                    ->placeholder('Write service details in 50 to 200 characters..')
+                    ->placeholder('Write service details..')
                     ->required()
                     ->minLength(50)
-                    ->maxLength(200)
                     ->rows(5)
                     ->columnSpanFull(),
                 TextInput::make('user_id')

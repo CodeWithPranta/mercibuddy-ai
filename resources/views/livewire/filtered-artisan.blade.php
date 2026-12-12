@@ -102,9 +102,8 @@
             </div>
         @else
             <div class="app-empty-state">
-                <span aria-hidden="true">Oops!</span>
+                <span aria-hidden="true">Please try after sometime</span>
                 <p>No artisan available at the moment.</p>
-                <a href="/" wire:navigate.hover class="app-artisan-link">Try another country or craft</a>
             </div>
         @endif
     </div>

@@ -25,8 +25,8 @@
         ->filter()
         ->implode(', ');
     $satisfaction = (int) $artisan->satisfactionPercentage();
-    $ratingLabel = $satisfaction >= 80 ? 'Excellent' : ($satisfaction >= 60 ? 'Good' : ($satisfaction >= 40 ? 'Average' : 'Needs Improvement'));
-    $ratingOptions = ['Excellent', 'Good', 'Average', 'Needs Improvement'];
+    $ratingLabel = $satisfaction >= 80 ? 'Excellent' : ($satisfaction >= 60 ? 'Good' : ($satisfaction >= 40 ? 'Average' : 'Improvement'));
+    $ratingOptions = ['Excellent', 'Good', 'Average', 'Improvement'];
     $cvUrl = filled($artisan->video_cv)
         && \Illuminate\Support\Facades\Storage::disk('public')->exists((string) $artisan->video_cv)
         ? asset('storage/'.$artisan->video_cv)
@@ -124,7 +124,7 @@
                              <p class="text-base font-extrabold text-[#0a5c96] sm:text-lg">Customer rating</p>
                             <div class="mt-1 grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-1.5 sm:mt-2" aria-label="Rating">
                                 @foreach ($ratingOptions as $option)
-                                     <span class="whitespace-nowrap rounded-md border-2 px-1 py-1.5 text-center text-[9px] font-normal leading-tight sm:px-2 sm:py-2 sm:text-sm {{ $satisfaction > 0 && $option === $ratingLabel ? 'border-[#0a5c96] bg-[#0a5c96] text-white' : 'border-[#0a5c96] bg-white text-[#0a5c96]' }}">{{ $option }}</span>
+                                     <span class="whitespace-nowrap rounded-md border px-1 py-1.5 text-center text-[10px] font-extrabold leading-tight sm:px-2 sm:py-2 sm:text-sm {{ $satisfaction > 0 && $option === $ratingLabel ? 'border-[#0a5c96] bg-[#0a5c96] text-white' : 'border-[#0a5c96] bg-white text-[#0a5c96]' }}">{{ $option }}</span>
                                 @endforeach
                             </div>
                         </div>
@@ -243,7 +243,7 @@
                                         : null);
                             }
 
-                            $serviceSummary = Str::limit(trim(strip_tags((string) $service->content)), 90);
+                            $serviceSummary = trim(strip_tags((string) $service->content));
                             $rawServicePdf = (string) $service->pdf_attachment;
                             $servicePdfUrl = $rawServicePdf !== ''
                                 && \Illuminate\Support\Facades\Storage::disk('public')->exists($rawServicePdf)
@@ -267,7 +267,7 @@
                                      <div class="flex shrink-0 items-center gap-1">
                                          @if ($serviceVideoUrl)
                                              <a href="{{ $serviceVideoUrl }}" target="_blank" rel="noopener" class="inline-flex h-6 w-6 items-center justify-center text-slate-600 transition hover:text-slate-900" title="Watch service video" aria-label="Watch service video">
-                                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 8 6 4-6 4V8Z"/></svg>
+                                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 8 6 4-6 4V8Z"/></svg>
                                              </a>
                                          @endif
                                          @if ($servicePdfUrl)
