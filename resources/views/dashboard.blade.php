@@ -21,13 +21,6 @@
             </button>
         </form>
     </div>
-    <div class="app-page-card">
-        <h1 class="app-page-title">My Profile</h1>
-        <livewire:profile.update-profile-information-form />
-        @if (auth()->user()->social_type === NULL)
-            <livewire:profile.update-password-form />
-        @endif
-    </div>
     @if (in_array(auth()->user()->user_type, [2, 3], true))
         <div class="app-page-card app-workspace-card">
             <div>
@@ -46,6 +39,13 @@
             <a href="/admin" class="app-artisan-link">Open Admin Panel</a>
         </div>
     @endif
+    <div class="app-page-card">
+        <h1 class="app-page-title">My Profile</h1>
+        <livewire:profile.update-profile-information-form />
+        @if (auth()->user()->social_type === NULL)
+            <livewire:profile.update-password-form />
+        @endif
+    </div>
 </div>
 
 <livewire:footer-section />
